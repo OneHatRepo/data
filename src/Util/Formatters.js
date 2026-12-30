@@ -8,6 +8,9 @@ class Formatters {
 	static FormatPrice = (value, hideHtml = false) => {
 		let abbr, ret;
 		
+		if (value == null) {
+			return '';
+		}
 		if (Math.abs(value) >= 1000000) {
 			abbr = value / 1000000;
 			ret = '$' + numeral(abbr).format('0.00') + (hideHtml ? 'm' : '<span class="units">m</span>'); // return $1.26M
@@ -23,15 +26,15 @@ class Formatters {
 	}
 
 	static FormatPriceFullNoCents = (value) => {
-		return accounting.formatMoney(value, '$', 0);
+		return value == null ? '' : accounting.formatMoney(value, '$', 0);
 	}
 
 	static FormatInt = (value) => {
-		return numeral(value).format('0,000');
+		return value == null ? '' : numeral(value).format('0,000');
 	}
 
 	static FormatIntNoCommas = (value) => {
-		return numeral(value).format('0');
+		return value == null ? '' : numeral(value).format('0');
 	}
 
 	static FormatBoolAsYesNo = (value) => {
@@ -154,11 +157,17 @@ class Formatters {
 	}
 
 	static FormatFloat = (value) => {
+		if (value == null) {
+			return '';
+		}
 		const f = parseFloat(value);
 		return isNaN(f) ? 0 : parseFloat(f.toFixed(2));
 	}
 
 	static FormatFloatUseNull = (value) => {
+		if (value == null) {
+			return '';
+		}
 		const f = parseFloat(value);
 		return isNaN(f) ? null : parseFloat(f.toFixed(2));
 	}
